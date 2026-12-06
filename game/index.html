@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordbrew — compound-word alchemy</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TITLE / HOW TO PLAY ============ -->
+  <section id="screen-title" class="screen">
+    <header class="title-head">
+      <h1>⚗️ WORDBREW</h1>
+      <p class="tagline">Compound-word alchemy — brew two word-parts into one real word.</p>
+    </header>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Pick two tiles</strong> — click them, drag one onto the other, or use arrow keys + Enter.</li>
+        <li><strong>If they make a real compound word, it brews!</strong> SUN + FLOWER = <strong>SUNFLOWER</strong>. If not, it fizzles.</li>
+        <li><strong>Brew every word in the recipe book</strong> before the sand runs out. Longer words pay more; brews in a row multiply your points.</li>
+      </ol>
+      <p class="twist">✦ The twist: some tiles are <strong>shared</strong> — one LIGHT can shine in MOONLIGHT <em>and</em> in STARLIGHT. Spend shared tiles wisely.</p>
+      <p class="controls">Mouse: click or drag &nbsp;·&nbsp; Keyboard: arrows + Enter to pick, <kbd>H</kbd> hint (−25), <kbd>R</kbd> restart, <kbd>Esc</kbd> deselect</p>
+    </div>
+    <button id="btn-start" class="big-btn" type="button">Start brewing →</button>
+    <p class="foot">5 levels · 27 compound words · runs offline, no account, just words.</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-left">
+        <span id="hud-level" class="hud-level">Level 1 · Sprout</span>
+        <span id="hud-progress" class="hud-progress">0 / 3 brewed</span>
+      </div>
+      <div class="hud-mid">
+        <div id="timebar" class="timebar"><div id="timebar-fill"></div></div>
+        <span id="hud-time" class="hud-time">1:00</span>
+      </div>
+      <div class="hud-right">
+        <span class="hud-score">Score <strong id="hud-score">0</strong></span>
+        <span id="hud-streak" class="hud-streak">—</span>
+      </div>
+    </header>
+
+    <div class="play-grid">
+      <div class="play-left">
+        <div id="cauldron" class="cauldron">
+          <div class="cauldron-label">THE CAULDRON</div>
+          <div id="cauldron-slots" class="cauldron-slots"></div>
+          <p id="cauldron-message" class="cauldron-message info">Pick two tiles to brew your first word.</p>
+        </div>
+        <div id="shelf" class="shelf" role="group" aria-label="word tiles"></div>
+        <div class="play-actions">
+          <button id="btn-hint" class="btn" type="button">💡 Hint (−25)</button>
+          <button id="btn-restart" class="btn" type="button">↻ Restart game</button>
+          <button id="btn-howto" class="btn" type="button">? How to play</button>
+        </div>
+      </div>
+      <aside class="recipes-panel">
+        <h2>📖 Recipe book</h2>
+        <p class="recipes-note">Brew the words below. A “?” hides a word you have not brewed yet — its clue gives it away.</p>
+        <ul id="recipes" class="recipes"></ul>
+      </aside>
+    </div>
+
+    <!-- level-complete overlay -->
+    <div id="overlay-leveldone" class="overlay hidden">
+      <div class="panel">
+        <h2 id="ld-title">Level complete!</h2>
+        <div id="ld-breakdown" class="breakdown"></div>
+        <button id="btn-next" class="big-btn" type="button">Next level →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME OVER ============ -->
+  <section id="screen-gameover" class="screen hidden">
+    <div class="panel end-panel">
+      <h2>⏳ The sand ran out.</h2>
+      <p class="end-note">The cauldron cools — but the words are still there. Brew again?</p>
+      <div id="go-stats" class="breakdown"></div>
+      <button id="btn-again" class="big-btn" type="button">↻ Brew again</button>
+    </div>
+  </section>
+
+  <!-- ============ WIN ============ -->
+  <section id="screen-win" class="screen hidden">
+    <div class="panel end-panel">
+      <h2>🏆 Master Alchemist!</h2>
+      <p class="end-note">Every recipe brewed, all 27 compound words. The cauldron is yours.</p>
+      <div id="win-stats" class="breakdown"></div>
+      <button id="btn-again-win" class="big-btn" type="button">↻ Brew again</button>
+    </div>
+  </section>
+
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
